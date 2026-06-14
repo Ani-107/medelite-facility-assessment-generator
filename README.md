@@ -2,6 +2,8 @@
 
 MVP web application for the Medelite technical case study. The app lets a user enter a nursing home CMS Certification Number (CCN), pulls public CMS Provider Data Catalog records, combines them with manual Medelite operational inputs, and downloads a polished facility assessment PDF.
 
+Live app: https://medelite-facility-assessment-mekala.netlify.app
+
 ## Live MVP Features
 
 - Dynamic CCN lookup against CMS Provider Information.
