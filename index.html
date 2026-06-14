@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>INFINITE Facility Assessment Snapshot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel" aria-label="Facility assessment controls">
+        <div class="brand-lockup" aria-label="INFINITE — Managed by MEDELITE">
+          <div class="brand-mark">INFINITE</div>
+          <div class="brand-separator">—</div>
+          <div class="brand-subtitle">Managed by MEDELITE</div>
+        </div>
+
+        <div class="panel-heading">
+          <p class="eyebrow">Facility report generator</p>
+          <h1>Assessment Snapshot</h1>
+        </div>
+
+        <form id="assessment-form" class="form-stack">
+          <fieldset class="fieldset">
+            <legend>CMS Lookup</legend>
+            <label class="input-group">
+              <span>CMS Certification Number</span>
+              <div class="inline-control">
+                <input
+                  id="ccn"
+                  name="ccn"
+                  inputmode="numeric"
+                  maxlength="6"
+                  autocomplete="off"
+                  value="686123"
+                  aria-describedby="ccn-help"
+                />
+                <button class="primary-button" type="button" id="lookup-button">
+                  <i data-lucide="search" aria-hidden="true"></i>
+                  Lookup
+                </button>
+              </div>
+              <small id="ccn-help">Use a 6-digit nursing home CCN.</small>
+            </label>
+            <div id="status" class="status-message" role="status" aria-live="polite">
+              Ready to look up CMS data.
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>Internal Inputs</legend>
+            <label class="input-group">
+              <span>Facility Name Override</span>
+              <input id="facilityOverride" name="facilityOverride" placeholder="Optional display name" />
+            </label>
+
+            <div class="two-column">
+              <label class="input-group">
+                <span>EMR</span>
+                <input id="emr" name="emr" value="PCC" />
+              </label>
+              <label class="input-group">
+                <span>Current Census</span>
+                <input id="currentCensus" name="currentCensus" inputmode="numeric" value="112" />
+              </label>
+            </div>
+
+            <label class="input-group">
+              <span>Type of Patient</span>
+              <input id="patientType" name="patientType" value="Long-term & Short-term" />
+            </label>
+
+            <div class="two-column">
+              <label class="input-group">
+                <span>Previous Coverage</span>
+                <select id="previousCoverage" name="previousCoverage">
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </label>
+              <label class="input-group">
+                <span>Provider Performance</span>
+                <input id="providerPerformance" name="providerPerformance" value="About 30 patients/day" />
+              </label>
+            </div>
+
+            <label class="input-group">
+              <span>Medical Coverage</span>
+              <input id="medicalCoverage" name="medicalCoverage" value="Optometry, PCP, Podiatry" />
+            </label>
+          </fieldset>
+
+          <div class="button-row">
+            <button class="secondary-button" type="button" id="reset-button">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              Reset Sample
+            </button>
+            <button class="primary-button" type="button" id="download-button" disabled>
+              <i data-lucide="download" aria-hidden="true"></i>
+              Download PDF
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="preview-panel" aria-label="Facility assessment report preview">
+        <div class="report-paper" id="report-preview">
+          <header class="report-header">
+            <div class="report-brand">INFINITE <span>— Managed by MEDELITE</span></div>
+            <div class="report-title-row">
+              <h2>FACILITY ASSESSMENT SNAPSHOT</h2>
+              <strong id="state-code">--</strong>
+            </div>
+          </header>
+
+          <div class="report-body">
+            <section class="summary-band">
+              <div>
+                <p class="caption">Name of Facility</p>
+                <h3 id="preview-name">Run lookup to populate facility data</h3>
+              </div>
+              <a id="medicare-link" href="#" target="_blank" rel="noreferrer">Medicare source</a>
+            </section>
+
+            <div class="report-grid">
+              <section class="report-section">
+                <h4>Facility Profile</h4>
+                <dl id="facility-profile"></dl>
+              </section>
+
+              <section class="report-section">
+                <h4>Star Ratings</h4>
+                <div id="rating-cards" class="rating-cards"></div>
+              </section>
+            </div>
+
+            <section class="report-section">
+              <h4>Hospitalization & ED Metrics</h4>
+              <div id="metrics-grid" class="metrics-grid"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
